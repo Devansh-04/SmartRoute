@@ -465,12 +465,16 @@ Map Visualization
 
 ---
 
-##  Author
+##  License
 
-**Devansh Singh**
+Released under the [MIT License](LICENSE).
 
 ---
 
-##  License
+##  Author
 
-Released under the MIT License.
+**Devansh Singh**
+[![GitHub](https://img.shields.io/badge/GitHub-k--sahaj-181717?logo=github&logoColor=white)](https://github.com/Devansh-04)
+
+---
+
