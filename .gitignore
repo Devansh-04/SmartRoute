@@ -1,0 +1,114 @@
+# ==========================================
+# SmartRoute - Git Ignore
+# ==========================================
+
+# ------------------------------------------
+# Environment variables / secrets
+# ------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ------------------------------------------
+# Python
+# ------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ------------------------------------------
+# Node.js / React
+# ------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Frontend build output
+frontend/dist/
+frontend/build/
+
+# ------------------------------------------
+# C++ / CMake
+# ------------------------------------------
+routing-engine/build/
+routing-engine/CMakeFiles/
+routing-engine/CMakeCache.txt
+routing-engine/Makefile
+routing-engine/cmake_install.cmake
+routing-engine/*.exe
+routing-engine/*.o
+routing-engine/*.obj
+routing-engine/*.out
+
+# ------------------------------------------
+# Large / generated geographic data
+# ------------------------------------------
+# Raw OpenStreetMap data
+data/*.pbf
+data/*.osm
+data/*.osm.pbf
+
+# Generated geographic files
+data/*.geojson
+data/*.json
+
+# Generated graph CSV files
+data/nodes.csv
+data/edges.csv
+
+# Other large datasets
+data/*.csv
+
+# ------------------------------------------
+# PostgreSQL / local database files
+# ------------------------------------------
+*.dump
+*.backup
+
+# PostgreSQL local data directory
+database/data/
+database/postgresql/
+database/pgdata/
+
+# ------------------------------------------
+# Logs
+# ------------------------------------------
+*.log
+
+# ------------------------------------------
+# OS generated files
+# ------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------------------------------------------
+# VS Code
+# ------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# ------------------------------------------
+# Temporary files
+# ------------------------------------------
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
