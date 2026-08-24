@@ -467,9 +467,7 @@ Map Visualization
 
 ##  License
 
-## 📄 License
-
-This project is licensed under the MIT License. See the [MIT LICENSE](LICENSE) file for details.
+Released under the [MIT License](LICENSE).
 
 ---
 
