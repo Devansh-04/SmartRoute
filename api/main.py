@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from schemas import RouteRequest
 from database import get_connection
 from fastapi.middleware.cors import CORSMiddleware
+from pathlib import Path
 import subprocess
 import json
 from math import radians, sin, cos, sqrt, atan2
@@ -12,6 +13,7 @@ app = FastAPI(
     description="Guwahati SmartRoute navigation backend",
     version="1.0.0"
 )
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -24,6 +26,28 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+# =====================================================
+# PROJECT PATHS
+# =====================================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+ENGINE_NAME = "smartroute.exe" if __import__("platform").system() == "Windows" else "smartroute"
+
+ENGINE_PATH = (
+    BASE_DIR
+    / "routing-engine"
+    / "build"
+    / ENGINE_NAME
+)
+
+DATA_PATH = BASE_DIR / "data"
+
+
+# =====================================================
+# ROOT
+# =====================================================
 
 @app.get("/")
 def root():
@@ -54,6 +78,11 @@ def db_test():
         "database": database_name
     }
 
+
+# =====================================================
+# ROUTE DISTANCE
+# =====================================================
+
 def calculate_route_distance(route):
     """
     Calculate total route distance from a list of
@@ -63,7 +92,7 @@ def calculate_route_distance(route):
     if not route or len(route) < 2:
         return 0.0
 
-    R = 6371000  # Earth radius in meters
+    R = 6371000
     total_distance = 0.0
 
     for i in range(len(route) - 1):
@@ -89,6 +118,8 @@ def calculate_route_distance(route):
         total_distance += R * c
 
     return total_distance
+
+
 # =====================================================
 # ROUTING
 # =====================================================
@@ -119,53 +150,84 @@ def calculate_route(request: RouteRequest):
                 ]
             }
 
+
+        # =================================================
+        # RUN C++ ROUTING ENGINE
+        # =================================================
+
         result = subprocess.run(
             [
-                r"C:\Users\devan\Desktop\Devansh_S\Web_Development\SmartRoute\routing-engine\build\smartroute.exe",
+                str(ENGINE_PATH),
                 str(request.source_lat),
                 str(request.source_lon),
                 str(request.destination_lat),
-                str(request.destination_lon)
+                str(request.destination_lon),
+                str(DATA_PATH)
             ],
             capture_output=True,
             text=True,
             timeout=30
         )
 
+
+        # =================================================
+        # CHECK ENGINE STATUS
+        # =================================================
+
         if result.returncode != 0:
+
             return {
                 "status": "error",
                 "message": "Routing engine failed",
                 "error": result.stderr
             }
 
+
+        # =================================================
+        # PARSE C++ JSON
+        # =================================================
+
         routing_result = json.loads(result.stdout)
 
-        # Select algorithm result and its route
+
+        # =================================================
+        # SELECT ROUTE
+        # =================================================
+
         if route_type == "astar":
 
             selected_result = routing_result["a_star"]
             route_coordinates = routing_result["a_star_route"]
+
 
         elif route_type == "dijkstra":
 
             selected_result = routing_result["dijkstra"]
             route_coordinates = routing_result["dijkstra_route"]
 
+
         elif route_type == "fastest":
 
             selected_result = routing_result["a_star_fastest"]
             route_coordinates = routing_result["a_star_fastest_route"]
-            selected_result["distance_m"] = calculate_route_distance(
-            route_coordinates
+
+            selected_result["distance_m"] = (
+                calculate_route_distance(route_coordinates)
             )
+
 
         else:
 
             selected_result = routing_result["bfs"]
             route_coordinates = routing_result["bfs_route"]
 
+
+        # =================================================
+        # API RESPONSE
+        # =================================================
+
         response = {
+
             "status": "success",
 
             "route_type": route_type,
@@ -181,7 +243,9 @@ def calculate_route(request: RouteRequest):
             "route": route_coordinates
         }
 
+
         return response
+
 
     except json.JSONDecodeError:
 
@@ -191,12 +255,14 @@ def calculate_route(request: RouteRequest):
             "raw_output": result.stdout
         }
 
+
     except subprocess.TimeoutExpired:
 
         return {
             "status": "error",
             "message": "Routing engine timed out"
         }
+
 
     except Exception as e:
 
@@ -250,11 +316,13 @@ def nearest_node(lat: float, lon: float):
     cursor.close()
     conn.close()
 
+
     if result is None:
 
         return {
             "error": "No nodes found"
         }
+
 
     node_id, node_lon, node_lat, distance_m = result
 
