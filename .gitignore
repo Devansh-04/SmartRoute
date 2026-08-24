@@ -72,7 +72,9 @@ data/nodes.csv
 data/edges.csv
 
 # Other large datasets
-data/*.csv
+data/*.pbf
+data/*.geojson
+
 
 # ------------------------------------------
 # PostgreSQL / local database files
