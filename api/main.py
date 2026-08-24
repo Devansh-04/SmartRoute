@@ -1,6 +1,6 @@
 from fastapi import FastAPI
-from schemas import RouteRequest
-from database import get_connection
+from .schemas import RouteRequest
+from .database import get_connection
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 import subprocess

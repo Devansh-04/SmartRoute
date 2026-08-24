@@ -1,10 +1,11 @@
+import os
 import psycopg2
 
-DB_HOST = "localhost"
-DB_PORT = "5432"
-DB_NAME = "smartroute"
-DB_USER = "postgres"
-DB_PASSWORD = "devansh44"
+DB_HOST = os.getenv("DB_HOST", "host.docker.internal")
+DB_PORT = os.getenv("DB_PORT", "5432")
+DB_NAME = os.getenv("DB_NAME", "smartroute")
+DB_USER = os.getenv("DB_USER", "postgres")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
 
 
 def get_connection():
