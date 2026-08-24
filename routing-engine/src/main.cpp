@@ -2,6 +2,7 @@
 #include <chrono>
 #include <iomanip>
 #include <vector>
+#include <string>
 
 #include "Graph.h"
 #include "Algorithms.h"
@@ -45,22 +46,44 @@ void printRouteCoordinates(
 }
 
 
+// =====================================================
+// MAIN
+// =====================================================
+
 int main(int argc, char* argv[]) {
 
     // =====================================================
     // Command-line input
+    //
+    // Usage:
+    //
+    // smartroute
+    // <source_lat>
+    // <source_lon>
+    // <destination_lat>
+    // <destination_lon>
+    // <data_directory>
+    //
+    // Example:
+    //
+    // smartroute.exe 26.181 91.6719 26.0907 91.612 data
     // =====================================================
 
-    if (argc != 5) {
+    if (argc != 6) {
 
         cerr << "Usage: smartroute.exe "
              << "<source_lat> <source_lon> "
-             << "<destination_lat> <destination_lon>"
+             << "<destination_lat> <destination_lon> "
+             << "<data_directory>"
              << endl;
 
         return 1;
     }
 
+
+    // =====================================================
+    // Parse coordinates
+    // =====================================================
 
     double sourceLat = stod(argv[1]);
     double sourceLon = stod(argv[2]);
@@ -70,20 +93,46 @@ int main(int argc, char* argv[]) {
 
 
     // =====================================================
+    // Data directory
+    // =====================================================
+
+    string dataDirectory = argv[5];
+
+
+    // =====================================================
+    // CSV file paths
+    // =====================================================
+
+    string nodesPath =
+        dataDirectory + "/nodes.csv";
+
+    string edgesPath =
+        dataDirectory + "/edges.csv";
+
+
+    // =====================================================
     // Load graph
     // =====================================================
 
     Graph graph;
 
-    if (!graph.loadNodes(
-        "C:/Users/devan/Desktop/Devansh_S/Web_Development/SmartRoute/data/nodes.csv"
-    )) {
+
+    if (!graph.loadNodes(nodesPath)) {
+
+        cerr << "Failed to load nodes from: "
+             << nodesPath
+             << endl;
+
         return 1;
     }
 
-    if (!graph.loadEdges(
-        "C:/Users/devan/Desktop/Devansh_S/Web_Development/SmartRoute/data/edges.csv"
-    )) {
+
+    if (!graph.loadEdges(edgesPath)) {
+
+        cerr << "Failed to load edges from: "
+             << edgesPath
+             << endl;
+
         return 1;
     }
 
@@ -97,6 +146,7 @@ int main(int argc, char* argv[]) {
             sourceLat,
             sourceLon
         );
+
 
     int destination =
         graph.findNearestNode(
@@ -121,6 +171,7 @@ int main(int argc, char* argv[]) {
     auto start =
         chrono::high_resolution_clock::now();
 
+
     RouteResult dijkstraResult =
         dijkstra(
             graph,
@@ -128,8 +179,10 @@ int main(int argc, char* argv[]) {
             destination
         );
 
+
     auto end =
         chrono::high_resolution_clock::now();
+
 
     double dijkstraTime =
         chrono::duration<double, milli>(
@@ -144,6 +197,7 @@ int main(int argc, char* argv[]) {
     start =
         chrono::high_resolution_clock::now();
 
+
     RouteResult aStarResult =
         aStar(
             graph,
@@ -151,8 +205,10 @@ int main(int argc, char* argv[]) {
             destination
         );
 
+
     end =
         chrono::high_resolution_clock::now();
+
 
     double aStarTime =
         chrono::duration<double, milli>(
@@ -167,6 +223,7 @@ int main(int argc, char* argv[]) {
     start =
         chrono::high_resolution_clock::now();
 
+
     RouteResult aStarFastestResult =
         aStarFastest(
             graph,
@@ -174,8 +231,10 @@ int main(int argc, char* argv[]) {
             destination
         );
 
+
     end =
         chrono::high_resolution_clock::now();
+
 
     double aStarFastestTime =
         chrono::duration<double, milli>(
@@ -190,6 +249,7 @@ int main(int argc, char* argv[]) {
     start =
         chrono::high_resolution_clock::now();
 
+
     RouteResult bfsResult =
         bfs(
             graph,
@@ -197,8 +257,10 @@ int main(int argc, char* argv[]) {
             destination
         );
 
+
     end =
         chrono::high_resolution_clock::now();
+
 
     double bfsTime =
         chrono::duration<double, milli>(
