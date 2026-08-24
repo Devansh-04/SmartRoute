@@ -35,15 +35,15 @@ The core routing engine implements and compares **Dijkstra's algorithm, A*, and 
                          │   React Frontend    │
                          │                     │
                          │ Location Search     │
-                         │ Interactive Map     │
-                         └──────────┬──────────┘
-                                    │
+                         │ Interactive Map     │       
+                         └──────────┬──────────┘       
+                                    │                  
                                     │ HTTP / REST
                                     ▼
                          ┌─────────────────────┐
                          │   FastAPI Backend   │
                          │                     │
-                         │ Request Validation │
+                         │ Request Validation  │
                          │ Routing API         │
                          │ Database Access     │
                          └──────────┬──────────┘
