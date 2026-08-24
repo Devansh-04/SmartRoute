@@ -1,0 +1,20 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+.venv
+venv
+
+# C++ build files
+routing-engine/build
+
+# Frontend dependencies/build
+frontend/node_modules
+frontend/dist
+
+# IDE
+.vscode
+.idea
