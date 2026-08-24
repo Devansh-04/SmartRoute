@@ -474,6 +474,7 @@ Released under the [MIT License](LICENSE).
 ##  Author
 
 **Devansh Singh**
+
 [![GitHub](https://img.shields.io/badge/GitHub-Devansh--04-181717?logo=github&logoColor=white)](https://github.com/Devansh-04)
 
 ---
