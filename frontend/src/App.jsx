@@ -61,21 +61,21 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/route",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            source_lat: source.lat,
-            source_lon: source.lon,
-            destination_lat: destination.lat,
-            destination_lon: destination.lon,
-            route_type: routeType,
-          }),
-        }
-      );
+  `${import.meta.env.VITE_API_URL}/route`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      source_lat: source.lat,
+      source_lon: source.lon,
+      destination_lat: destination.lat,
+      destination_lon: destination.lon,
+      route_type: routeType,
+    }),
+  }
+);
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
