@@ -23,6 +23,7 @@ app.add_middleware(
         "https://frontend-liard-xi-59.vercel.app",
         "https://frontend-git-main-devansh-04s-projects.vercel.app",
     ],
+    allow_origin_regex=r"https://frontend-[a-z0-9]+-devansh-04s-projects\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
