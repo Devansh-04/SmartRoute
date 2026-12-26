@@ -410,7 +410,7 @@ Example benchmark:
 
 ##  Why This Project?
 
-SmartRoute was built to explore how **graph algorithms and systems engineering can be applied to real-world geographic problems**.
+SmartRoute was built to explore how **graph algorithms and systems engineering can be applied to real-world geographic problems instead of just a bunch of test cases**.
 
 Rather than implementing shortest-path algorithms on a small artificial graph, the project uses a large real-world road network and integrates the algorithms into a complete application consisting of:
 

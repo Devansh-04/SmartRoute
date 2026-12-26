@@ -185,12 +185,16 @@ def calculate_route(request: RouteRequest):
                 "error": result.stderr
             }
 
-
         # =================================================
         # PARSE C++ JSON
         # =================================================
 
         routing_result = json.loads(result.stdout)
+        if routing_result.get("error") == "no_route":
+            return {
+                "status": "error",
+                "message": "No drivable route present between these locations."
+            }
 
 
         # =================================================

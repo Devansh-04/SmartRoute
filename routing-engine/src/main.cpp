@@ -10,9 +10,7 @@
 using namespace std;
 
 
-// =====================================================
 // Print route coordinates as JSON
-// =====================================================
 
 void printRouteCoordinates(
     const vector<Node>& coordinates
@@ -52,22 +50,6 @@ void printRouteCoordinates(
 
 int main(int argc, char* argv[]) {
 
-    // =====================================================
-    // Command-line input
-    //
-    // Usage:
-    //
-    // smartroute
-    // <source_lat>
-    // <source_lon>
-    // <destination_lat>
-    // <destination_lon>
-    // <data_directory>
-    //
-    // Example:
-    //
-    // smartroute.exe 26.181 91.6719 26.0907 91.612 data
-    // =====================================================
 
     if (argc != 6) {
 
@@ -92,16 +74,9 @@ int main(int argc, char* argv[]) {
     double destinationLon = stod(argv[4]);
 
 
-    // =====================================================
-    // Data directory
-    // =====================================================
 
     string dataDirectory = argv[5];
 
-
-    // =====================================================
-    // CSV file paths
-    // =====================================================
 
     string nodesPath =
         dataDirectory + "/nodes.csv";
@@ -110,9 +85,6 @@ int main(int argc, char* argv[]) {
         dataDirectory + "/edges.csv";
 
 
-    // =====================================================
-    // Load graph
-    // =====================================================
 
     Graph graph;
 
@@ -271,6 +243,10 @@ int main(int argc, char* argv[]) {
     // =====================================================
     // JSON OUTPUT
     // =====================================================
+    if (dijkstraResult.path.empty()) {
+        cout << "{\"error\":\"no_route\"}";
+        return 0;
+    }
 
     cout << fixed << setprecision(10);
 
